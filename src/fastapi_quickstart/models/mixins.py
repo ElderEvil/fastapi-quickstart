@@ -4,6 +4,8 @@ from uuid import UUID, uuid4
 from pydantic import EmailStr
 from sqlmodel import Field, SQLModel
 
+from fastapi_quickstart.models.columns import UTCDateTime
+
 
 class BaseIDModel(SQLModel):
     """
@@ -112,7 +114,9 @@ class SoftDeleteMixin(SQLModel):
     """
 
     is_deleted: bool = Field(default=False, index=True, description="Flag indicating if the record is soft deleted.")
-    deleted_at: datetime | None = Field(default=None, description="Timestamp when the record was soft deleted.")
+    deleted_at: datetime | None = Field(
+        default=None, sa_type=UTCDateTime, description="Timestamp when the record was soft deleted."
+    )
 
     def soft_delete(self) -> None:
         """
@@ -177,10 +181,14 @@ class TimestampMixin(SQLModel):
     """
 
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(UTC), nullable=False, description="Timestamp when the record was created."
+        default_factory=lambda: datetime.now(UTC),
+        sa_type=UTCDateTime,
+        nullable=False,
+        description="Timestamp when the record was created.",
     )
     updated_at: datetime = Field(
         default_factory=lambda: datetime.now(UTC),
+        sa_type=UTCDateTime,
         nullable=False,
         sa_column_kwargs={"onupdate": lambda: datetime.now(UTC)},
         description="Timestamp when the record was last updated.",

@@ -23,7 +23,7 @@ elif settings.DB_TYPE == "sqlite":
         connect_args={"check_same_thread": False},
     )
 else:
-    err_msg = "Unsupported DB_TYPE: {settings.DB_TYPE}"
+    err_msg = f"Unsupported DB_TYPE: {settings.DB_TYPE}"
     raise ValueError(err_msg)
 
 # Session factory

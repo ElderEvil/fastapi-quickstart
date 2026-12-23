@@ -190,7 +190,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
             await db_session.rollback()
             # Try to get ID from obj_in if it has one
             obj_id = getattr(obj_in, "id", None)
-            raise ResourceAlreadyExistsException(self.model, obj_id, headers={"detail": str(e)}) from e
+            raise ResourceAlreadyExistsException(self.model, obj_id) from e
         return db_obj
 
     async def get_or_create(

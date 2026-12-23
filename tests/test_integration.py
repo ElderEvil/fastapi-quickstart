@@ -9,9 +9,9 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlmodel import Field, SQLModel
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from src.fastapi_quickstart.crud.base import CRUDBase
-from src.fastapi_quickstart.models.mixins import BaseIDModel, TimestampMixin
-from src.fastapi_quickstart.utils.exceptions import ResourceAlreadyExistsException
+from fastapi_quickstart.crud.base import CRUDBase
+from fastapi_quickstart.models.mixins import BaseIDModel, TimestampMixin
+from fastapi_quickstart.utils.exceptions import ResourceAlreadyExistsException
 
 
 # Test Model for integration tests

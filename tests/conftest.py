@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlmodel import Field, SQLModel
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from src.fastapi_quickstart.models.mixins import BaseIDModel, TimestampMixin
+from fastapi_quickstart.models.mixins import BaseIDModel, TimestampMixin
 
 
 # Test Model

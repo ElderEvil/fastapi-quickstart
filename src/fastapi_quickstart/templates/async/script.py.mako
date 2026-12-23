@@ -10,6 +10,7 @@ from typing import Sequence, Union
 from alembic import op
 import sqlalchemy as sa
 import sqlmodel
+import fastapi_quickstart.models.columns
 
 ${imports if imports else ""}
 
@@ -20,11 +21,11 @@ branch_labels: Union[str, Sequence[str], None] = ${repr(branch_labels)}
 depends_on: Union[str, Sequence[str], None] = ${repr(depends_on)}
 
 
-async def upgrade() -> None:
+def upgrade() -> None:
     """Apply migration changes."""
     ${upgrades if upgrades else "pass"}
 
 
-async def downgrade() -> None:
+def downgrade() -> None:
     """Revert migration changes."""
     ${downgrades if downgrades else "pass"}
