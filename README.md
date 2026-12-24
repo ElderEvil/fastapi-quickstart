@@ -16,16 +16,18 @@
 
 ### 1️⃣ **Install the package**
 ```bash
-uv pip install fastapi-quickstart
+uv add "git+https://github.com/ElderEvil/fastapi-quickstart"
 ```
+
+> **Do not install `fastapi-quickstart` from PyPI.** That name belongs to an unrelated project.
 
 ### 2️⃣ **Install optional database dependencies**
 ```bash
 # For SQLite support
-uv add fastapi-quickstart[sqlite]
+uv add "fastapi-quickstart[sqlite] @ git+https://github.com/ElderEvil/fastapi-quickstart"
 
 # For PostgreSQL (asyncpg) support
-uv add fastapi-quickstart[postgres]
+uv add "fastapi-quickstart[postgres] @ git+https://github.com/ElderEvil/fastapi-quickstart"
 ```
 
 ---

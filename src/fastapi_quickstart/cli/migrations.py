@@ -40,7 +40,7 @@ def init(
     _directory = module / directory
     config = Config(_config_file)
 
-    template_path = Path(__file__).parent.absolute() / "templates" / template
+    template_path = Path(__file__).parents[1].absolute() / "templates" / template
     command.init(config, str(_directory), template=str(template_path), package=True)
 
     typer.secho("[OK] Alembic initialized successfully!", fg=typer.colors.GREEN, bold=True)

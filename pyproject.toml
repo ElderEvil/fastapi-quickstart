@@ -4,18 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fastapi-quickstart"
-version = "0.1.0"
+version = "0.1.1"
 description = "A package for rapid FastAPI development."
 authors = [
     { name = "Dmytro Nedavnii", email = "d.nedavniid@proton.me" }
 ]
 license = { text = "MIT" }
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.12"
 dependencies = [
     "alembic",
-    "fastapi[standard]==0.128.0",
-    "sqlmodel==0.0.31",
+    "fastapi[standard]>=0.128.0",
+    "sqlmodel>=0.0.31",
     "pydantic-settings",
+    "sqlalchemy[asyncio]",
 ]
 
 [dependency-groups]
@@ -32,6 +33,9 @@ postgres = ["asyncpg"]
 
 [project.scripts]
 fastapi-quickstart = "fastapi_quickstart.cli:app"
+
+[tool.setuptools.package-data]
+fastapi_quickstart = ["templates/**/*", ".env.example.*"]
 
 [tool.ruff]
 line-length = 120

@@ -3,7 +3,7 @@
 import os
 from unittest.mock import patch
 
-from src.fastapi_quickstart.core.config import Settings
+from fastapi_quickstart.core.config import Settings
 
 
 def test_default_settings():

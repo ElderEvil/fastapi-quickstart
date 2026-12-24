@@ -3,9 +3,9 @@
 import pytest
 from sqlmodel import Field, SQLModel
 
-from src.fastapi_quickstart.crud.base import CRUDBase
-from src.fastapi_quickstart.models.mixins import BaseIDModel, SoftDeleteMixin, TimestampMixin
-from src.fastapi_quickstart.utils.exceptions import ResourceNotFoundException
+from fastapi_quickstart.crud.base import CRUDBase
+from fastapi_quickstart.models.mixins import BaseIDModel, SoftDeleteMixin, TimestampMixin
+from fastapi_quickstart.utils.exceptions import ResourceAlreadyExistsException, ResourceNotFoundException
 from tests.conftest import TestUser
 
 # Test CRUD instance
@@ -227,3 +227,23 @@ async def test_get_or_create_no_filters(async_session):
 
     with pytest.raises(ValueError, match="At least one filter must be provided"):
         await user_crud.get_or_create(async_session, user_data)
+
+
+@pytest.mark.asyncio
+async def test_conflict_does_not_expose_the_database_error(async_session):
+    """The driver error holds the SQL and its parameters; headers are sent to the client."""
+    user_data = TestUserCreate(name="Alice", email="alice@example.com")
+    await user_crud.create(async_session, user_data)
+
+    with pytest.raises(ResourceAlreadyExistsException) as exc_info:
+        await user_crud.create(async_session, user_data)
+
+    assert exc_info.value.headers is None
+    assert "alice@example.com" not in exc_info.value.detail
+
+
+@pytest.mark.asyncio
+async def test_timestamps_are_read_back_timezone_aware(async_session):
+    created = await user_crud.create(async_session, TestUserCreate(name="Bob", email="bob@example.com"))
+    await async_session.refresh(created)
+    assert created.created_at.tzinfo is not None
